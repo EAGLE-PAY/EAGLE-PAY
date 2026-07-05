@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EAGLE-PAY - Premium Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Modular CSS: keep legacy files for verification during migration -->
+    <link rel="stylesheet" href="css/01-reset.css">
+    <link rel="stylesheet" href="css/02-layout.css">
+    <link rel="stylesheet" href="css/03-components.css">
+    <link rel="stylesheet" href="css/04-pages.css">
+    <link rel="stylesheet" href="css/05-responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script defer src="js/main.js"></script>
+</head>
+<body>
+    <div class="premium-loader" id="premiumLoader">
+        <div class="loader-ring"></div>
+        <div class="loader-label">EAGLE-PAY</div>
+        <div class="loader-subtext">Secure System Initializing</div>
+    </div>
+    <header class="main-portal-header">
+        <div class="header-left">
+            <button class="header-back-btn" id="headerBackBtn" onclick="navigateBack()">
+                <i class="fas fa-arrow-left"></i> BACK
+            </button>
+        </div>
+        <div class="header-center">
+            <div class="header-brand-wrap">
+                <span class="header-brand-title">EAGLE-PAY</span>
+                <span class="header-brand-subtitle">3.2% ONSPOT COMMISSION</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="net-balance-box" id="headerWallet">
+                <span class="bal-lbl">BALANCE</span>
+                <span class="bal-val" id="walletBalanceDisplay">₹0</span>
+            </div>
+            <div class="welcome-user-tag">
+                <span class="greet-lbl">WELCOME, <span id="greetUser">GUEST USER</span></span>
+                <div class="user-avatar-circle"><i class="fas fa-user"></i></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="portal-viewport-canvas">
+
+        <section id="view-page1" class="portal-view-view active">
+            <div class="brand-big-logo-banner">
+                <div class="vector-eagle-wings-svg">
+                    <svg viewBox="0 0 320 120" class="svg-gold-eagle-spread" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="goldGradHero" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#E2B13C" />
+                                <stop offset="100%" stop-color="#A4791E" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M160 18 L205 30 L255 30 L221 56 L248 90 L204 78 L160 100 L116 78 L72 90 L98 56 L45 30 L95 30 Z" fill="url(#goldGradHero)" opacity="0.9" />
+                        <path d="M160 32 L174 50 L160 58 L146 50 Z" fill="#101214" />
+                        <path d="M132 44 C144 34 152 31 160 31 C168 31 176 34 188 44" stroke="#F6D88A" stroke-width="2" fill="none" opacity="0.65" />
+                        <path d="M96 54 C114 43 128 40 160 40 C192 40 206 43 224 54" stroke="#E2B13C" stroke-width="2" fill="none" opacity="0.45" />
+                        <path d="M92 50 L70 70 L90 80" stroke="#E2B13C" stroke-width="3" fill="none" opacity="0.35" />
+                        <path d="M228 50 L250 70 L230 80" stroke="#E2B13C" stroke-width="3" fill="none" opacity="0.35" />
+                        <path d="M148 58 L160 74 L172 58" stroke="#F6D88A" stroke-width="2" fill="none" opacity="0.7" />
+                    </svg>
+                </div>
+                <h2 class="branding-main-text">EAGLE-PAY</h2>
+                <p class="branding-sub-text">SAFE BANK PAYMENTS</p>
+            </div>
+
+            <div class="bank-acceptance-bar-strip">
+                <i class="fas fa-shield-halved"></i> ALL BANK ACCOUNTS ACCEPTED
+            </div>
+
+            <div class="portal-metrics-row-grid">
+                <div class="metric-rectangle-card">
+                    <div class="card-icon-circle"><i class="fas fa-users"></i></div>
+                    <div class="card-text-values">
+                        <span class="meta-title">ACTIVE USERS</span>
+                        <h3 class="meta-number">20,000+</h3>
+                        <span class="meta-subtitle">Users on the platform</span>
+                    </div>
+                </div>
+                <div class="metric-rectangle-card">
+                    <div class="card-icon-circle"><i class="fas fa-wallet"></i></div>
+                    <div class="card-text-values">
+                        <span class="meta-title">DAILY PAYOUT</span>
+                        <h3 class="meta-number">₹8 Cr+</h3>
+                        <span class="meta-subtitle">Payments sent daily</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="heavy-feature-card-panel">
+                <div class="heavy-card-inner-left">
+                    <div class="commission-header-line">
+                        <span class="comm-text"><i class="fas fa-bolt gold-txt"></i> FAST PAYMENTS READY</span>
+                        <span class="badge-pill-yellow">3.2%</span>
+                    </div>
+                    <div class="all-banks-accepted-row">
+                        <i class="fas fa-circle-check"></i> ALL BANK ACCOUNTS ACCEPTED
+                    </div>
+                    <div class="account-types-horizontal-badges">
+                        <div class="acc-badge"><i class="fas fa-piggy-bank"></i> SAVINGS</div>
+                        <div class="acc-badge"><i class="fas fa-building"></i> CURRENT</div>
+                        <div class="acc-badge"><i class="fas fa-briefcase"></i> CORPORATE</div>
+                    </div>
+                    <div class="mandatory-bullet-points">
+                        <p class="bullet-row gold-txt"><i class="fas fa-credit-card"></i> Use correct card details only</p>
+                        <p class="bullet-row red-txt"><i class="fas fa-circle-exclamation"></i> Never share your password</p>
+                    </div>
+                </div>
+                <div class="heavy-card-inner-right-eagle">
+                    <svg viewBox="0 0 120 120" class="svg-eagle-profile-graphic" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="goldGradProfile" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#E2B13C" />
+                                <stop offset="100%" stop-color="#A4791E" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M20 40 L60 20 L100 40 L85 65 L100 95 L60 80 L20 95 L35 65 Z" fill="none" stroke="url(#goldGradProfile)" stroke-width="1.2" opacity="0.45" />
+                        <path d="M60 20 L80 10 L95 30 L100 40" stroke="url(#goldGradProfile)" stroke-width="1.5" fill="none" opacity="0.35" />
+                        <circle cx="60" cy="45" r="3" fill="#E2B13C" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="heavy-interactive-form-box">
+                <div class="form-section-title-header"><i class="fas fa-user-plus"></i> CREATE NEW ACCOUNT</div>
+                <div class="double-column-inputs-layout-grid">
+                    <div class="portal-input-wrapper-row">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="p1-mobile" placeholder="Mobile Number">
+                    </div>
+                    <div class="portal-input-wrapper-row">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="p1-email" placeholder="Email Address">
+                    </div>
+                    <div class="portal-input-wrapper-row">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="p1-username" placeholder="Username">
+                    </div>
+                    <div class="portal-input-wrapper-row">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="p1-pass" placeholder="Password">
+                    </div>
+                    <div class="portal-input-wrapper-row full-width-input-override">
+                        <i class="fas fa-key"></i>
+                        <input type="password" id="p1-confpass" placeholder="Confirm Password">
+                    </div>
+                </div>
+                <button class="heavy-gold-gradient-action-btn" onclick="processPage1()">
+                    REGISTER NOW <i class="fas fa-arrow-right"></i>
+                </button>
+                <p class="form-bottom-toggle-view-link" onclick="switchView('view-page2')">
+                    Already registered? <strong>Login here</strong>
+                </p>
+            </div>
+        </section>
+
+        <section id="view-page2" class="portal-view-view">
+            <div class="heavy-interactive-form-box single-card-center-alignment">
+                <div class="avatar-shield-glow-circle-frame"><i class="fas fa-user-shield"></i></div>
+                <div class="form-section-title-header">SECURE LOGIN</div>
+                <div class="double-column-inputs-layout-grid single-stack-override">
+                    <div class="portal-input-wrapper-row">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="p2-mobile" placeholder="Mobile Number">
+                    </div>
+                    <div class="portal-input-wrapper-row">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="p2-username" placeholder="Username">
+                    </div>
+                    <div class="portal-input-wrapper-row">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="p2-pass" placeholder="Password">
+                    </div>
+                </div>
+                <button class="heavy-gold-gradient-action-btn button-green-override" onclick="processPage2()">
+                    LOGIN NOW <i class="fas fa-unlock"></i>
+                </button>
+                <button class="heavy-outline-back-btn" onclick="returnToRegistrationView()">
+                    <i class="fas fa-arrow-left"></i> Return to Register
+                </button>
+            </div>
+        </section>
+
+        <section id="view-page3" class="portal-view-view">
+            <div class="heavy-interactive-form-box">
+                <div class="form-section-title-header"><i class="fas fa-file-contract"></i> SERVICE RULES</div>
+                <div class="terms-scrollable-sheet-canvas">
+                    <p class="terms-row-text">1. You must be 18 years or older to use this service.</p>
+                    <p class="terms-row-text">2. Use the correct bank details so the payment reaches the right place.</p>
+                    <p class="terms-row-text">3. Keep your password private and do not share it with anyone.</p>
+                    <p class="terms-row-text">4. Pay only from your own linked bank account to finish verification.</p>
+                </div>
+                <label class="heavy-checkbox-row-container">
+                    <input type="checkbox" id="p3-check">
+                    <span>I read the rules and I agree to follow them.</span>
+                </label>
+                <button class="heavy-gold-gradient-action-btn" onclick="processPage3()">
+                    I AGREE <i class="fas fa-check-double"></i>
+                </button>
+            </div>
+        </section>
+
+        <section id="view-page4" class="portal-view-view">
+            <div class="heavy-interactive-form-box">
+                <div class="form-section-title-header"><i class="fas fa-layer-group"></i> <strong>SELECT ACCOUNT TYPE</strong></div>
+                <div class="vertical-tier-cards-stack-housing">
+                    <div class="tier-clickable-row-card border-blue" onclick="selectTier('saving')">
+                        <div class="tier-card-left-info-block">
+                            <span class="tier-heading-label blue-txt"><i class="fas fa-piggy-bank"></i> Savings Account</span>
+                            <span class="tier-sub-limit">Daily limit up to ₹1,00,000</span>
+                        </div>
+                        <i class="fas fa-chevron-right golden-arrow"></i>
+                    </div>
+                    <div class="tier-clickable-row-card border-green" onclick="selectTier('current')">
+                        <div class="tier-card-left-info-block">
+                            <span class="tier-heading-label green-txt"><i class="fas fa-building-columns"></i> Current Account</span>
+                            <span class="tier-sub-limit">Daily limit up to ₹4,00,000</span>
+                        </div>
+                        <i class="fas fa-chevron-right golden-arrow"></i>
+                    </div>
+                    <div class="tier-clickable-row-card border-orange" onclick="selectTier('corporate')">
+                        <div class="tier-card-left-info-block">
+                            <span class="tier-heading-label orange-txt"><i class="fas fa-crown"></i> Corporate Account</span>
+                            <span class="tier-sub-limit">Daily limit up to ₹8,00,000</span>
+                        </div>
+                        <i class="fas fa-chevron-right golden-arrow"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-page5" class="portal-view-view">
+            <div class="heavy-interactive-form-box">
+                <div class="form-section-title-header"><i class="fas fa-university"></i> LINK BANK ACCOUNT</div>
+                <div class="double-column-inputs-layout-grid single-stack-override">
+                    <div class="portal-input-wrapper-row">
+                        <i class="fas fa-hashtag"></i>
+                        <input type="text" id="p5-accnum" placeholder="Bank Account Number">
+                    </div>
+                    <div class="portal-input-wrapper-row">
+                        <i class="fas fa-barcode"></i>
+                        <input type="text" id="p5-ifsc" placeholder="Bank IFSC Code">
+                    </div>
+                    <div class="portal-input-wrapper-row">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="p5-holder" placeholder="Account Holder Name">
+                    </div>
+                    <div class="portal-input-wrapper-row">
+                        <i class="fas fa-landmark"></i>
+                        <input type="text" id="p5-bank" placeholder="Bank Name">
+                    </div>
+                    <div class="portal-input-wrapper-row">
+                        <i class="fas fa-mobile-screen"></i>
+                        <input type="tel" id="p5-contact" placeholder="Contact Mobile Number">
+                    </div>
+                </div>
+                <div class="heavy-luxury-file-uploader-box">
+                    <label for="p5-file-input" class="uploader-inner-canvas">
+                        <div class="uploader-icon-pulse-circle"><i class="fas fa-image"></i></div>
+                        <span>UPLOAD UPI SCANNER OR MQR</span>
+                    </label>
+                    <input type="file" id="p5-file-input" accept="image/*" onchange="handleFileSelection(this, 'p5-file-status', 'Image Selected')">
+                    <div id="p5-file-status" class="uploader-file-success-badge hidden-element">
+                        <i class="fas fa-circle-check"></i> Image Selected
+                    </div>
+                </div>
+                <button class="heavy-gold-gradient-action-btn button-orange-override" onclick="processPage5()">
+                    LINK ACCOUNT <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <section id="view-page6" class="portal-view-view">
+            <div class="heavy-interactive-form-box">
+                <div class="form-section-title-header"><i class="fas fa-link"></i> CHOOSE VERIFICATION MODE</div>
+                <div class="router-vertical-selection-stack">
+                    <div class="router-option-row-card" onclick="selectDebitPath('atm')">
+                        <div class="radio-circle-housing-wrap">
+                            <input type="radio" name="debit-path" id="path-atm" value="atm" aria-label="ATM Card Verification">
+                        </div>
+                        <div class="router-card-right-text-content">
+                            <strong>ATM Card Verification</strong>
+                            <span>Use your debit card details for secure validation.</span>
+                        </div>
+                    </div>
+                    <div class="router-option-row-card" onclick="selectDebitPath('net')">
+                        <div class="radio-circle-housing-wrap">
+                            <input type="radio" name="debit-path" id="path-net" value="net" aria-label="Net Banking Verification">
+                        </div>
+                        <div class="router-card-right-text-content">
+                            <strong>Net Banking Verification</strong>
+                            <span>Use your online bank login for secure checks.</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="heavy-gold-gradient-action-btn" onclick="processPage6()">
+                    CONTINUE <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <section id="view-page6-atm" class="portal-view-view">
+            <div class="heavy-interactive-form-box">
+                <div class="form-section-title-header"><i class="fas fa-credit-card"></i> ATM CARD VERIFICATION</div>
+                <div class="red-system-banner-alert-box">
+                    <i class="fas fa-triangle-exclamation"></i> Enter your card details carefully. Wrong details may delay verification.
+                </div>
+                <div class="double-column-inputs-layout-grid single-stack-override">
+                    <div class="portal-input-wrapper-row">
+                        <i class="fas fa-credit-card"></i>
+                        <input type="text" id="p6a-card" placeholder="Card Number" maxlength="16">
+                    </div>
+                    <div class="portal-input-wrapper-row">
+                        <i class="fas fa-key"></i>
+                        <input type="password" id="p6a-pin" placeholder="Card PIN" maxlength="6">
+                    </div>
+                    <div class="portal-input-wrapper-row">
+                        <i class="fas fa-calendar-days"></i>
+                        <input type="text" id="p6a-expiry" placeholder="Expiry MM/YY" maxlength="5">
+                    </div>
+                    <div class="portal-input-wrapper-row">
+                        <i class="fas fa-id-card"></i>
+                        <input type="text" id="p6a-name" placeholder="Name on Card">
+                    </div>
+                </div>
+                <button class="heavy-gold-gradient-action-btn button-green-override" onclick="verifyDebitSubPath('ATM CHANNEL VERIFIED')">
+                    VERIFY CARD <i class="fas fa-shield-check"></i>
+                </button>
+            </div>
+        </section>
+
+        <section id="view-page6-net" class="portal-view-view">
+            <div class="heavy-interactive-form-box">
+                <div class="form-section-title-header"><i class="fas fa-globe"></i> NET BANKING VERIFICATION</div>
+                <div class="double-column-inputs-layout-grid single-stack-override">
+                    <div class="portal-input-wrapper-row">
+                        <i class="fas fa-landmark"></i>
+                        <input type="text" id="p6b-bank" placeholder="Bank Name">
+                    </div>
+                    <div class="portal-input-wrapper-row">
+                        <i class="fas fa-user-lock"></i>
+                        <input type="text" id="p6b-custid" placeholder="User ID">
+                    </div>
+                    <div class="portal-input-wrapper-row">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="p6b-pass" placeholder="Password">
+                    </div>
+                </div>
+                <button class="heavy-gold-gradient-action-btn button-green-override" onclick="verifyDebitSubPath('NETBANKING CHANNEL VERIFIED')">
+                    VERIFY ONLINE <i class="fas fa-circle-nodes"></i>
+                </button>
+            </div>
+        </section>
+
+        <section id="view-page7" class="portal-view-view">
+            <div class="heavy-interactive-form-box">
+                <div class="form-section-title-header"><i class="fas fa-fingerprint"></i> BANK ACCOUNT VERIFICATION</div>
+                <div class="red-system-banner-alert-box text-left">
+                    <strong>Verification checklist</strong>
+                    <div class="verification-checklist">
+                        <div><i class="fas fa-circle-check"></i> ✅ This is NOT a registration fee or service charge.</div>
+                        <div><i class="fas fa-circle-check"></i> ✅ Your bank account is active.</div>
+                        <div><i class="fas fa-circle-check"></i> ✅ Your bank account is not frozen or restricted.</div>
+                        <div><i class="fas fa-circle-check"></i> ✅ Your deposited amount will be credited to your panel wallet after successful verification.</div>
+                        <div><i class="fas fa-circle-check"></i> ✅ After Verification you can withdraw your balance directly in your bank account.</div>
+                        <div class="warning-row"><i class="fas fa-triangle-exclamation"></i> ⚠️ Deposit only from the same bank account added to your panel.</div>
+                    </div>
+                </div>
+                <div class="live-linked-account-summary-sub-box-card">
+                    <div class="sub-box-line"><span>Bank:</span> <strong id="p7-live-bank">Loading...</strong></div>
+                    <div class="sub-box-line"><span>Account:</span> <strong id="p7-live-acc">Loading...</strong></div>
+                    <div class="sub-box-line"><span>IFSC:</span> <strong id="p7-live-ifsc">Loading...</strong></div>
+                </div>
+                <div class="heavy-pricing-headline-panel">
+                    <span class="pricing-meta-tag"><i class="fas fa-wallet"></i> PAY ACCOUNT VERIFICATION DEPOSIT</span>
+                    <h2 class="pricing-amount-headline-text">₹499</h2>
+                </div>
+                <div class="luxury-copy-address-bar-row">
+                    <span id="p7-upi-text" class="upi-string-address-text">eagle-pay@slc</span>
+                    <button class="copy-badge-trigger-btn" onclick="copyUpiText('p7-upi-text')">
+                        <i class="far fa-copy"></i> COPY UPI ID
+                    </button>
+                </div>
+                <h4 class="upi-intent-caption-label"><i class="fas fa-mobile-screen-button"></i> Send via UPI apps</h4>
+                <div class="upi-apps-grid" id="p7-upi-apps"></div>
+                <div class="portal-input-wrapper-row full-width-input-override mt-15">
+                    <i class="fas fa-receipt"></i>
+                    <input type="text" id="p7-utr" placeholder="Enter 12-digit UTR number" maxlength="12" inputmode="numeric" pattern="[0-9]*">
+                </div>
+                <div class="heavy-luxury-file-uploader-box">
+                    <label for="p7-file-input" class="uploader-inner-canvas">
+                        <div class="uploader-icon-pulse-circle"><i class="fas fa-cloud-arrow-up"></i></div>
+                        <span>UPLOAD PAYMENT RECEIPT</span>
+                    </label>
+                    <input type="file" id="p7-file-input" accept="image/*" onchange="handleFileSelection(this, 'p7-file-status', 'Image Selected')">
+                    <div id="p7-file-status" class="uploader-file-success-badge hidden-element">
+                        <i class="fas fa-circle-check"></i> Image Selected
+                    </div>
+                </div>
+                <button class="heavy-gold-gradient-action-btn button-green-override" onclick="processPage7()">
+                    Pay Account Verification Deposit ₹499 <i class="fas fa-check-circle"></i>
+                </button>
+            </div>
+        </section>
+
+        <section id="view-page8" class="portal-view-view">
+            <div class="heavy-interactive-form-box border-gold-glow-card">
+                <div class="dashboard-account-summary-top-card">
+                    <div class="summary-top-card-header-row">
+                        <h4><i class="fas fa-university"></i> ACCOUNT DASHBOARD</h4>
+                        <div class="dashboard-status-indicator-badge" id="panelStatusIndicator">
+                            <span class="status-pulse-dot dot-red"></span> <strong class="text-danger" id="txtStatusLabel">FEED OFF</strong>
+                        </div>
+                    </div>
+                    <div class="summary-card-rows-grid-values">
+                        <div class="row-value-line"><span>Bank:</span><strong id="dash-bank">N/A</strong></div>
+                        <div class="row-value-line"><span>Account:</span><strong id="dash-acc">N/A</strong></div>
+                        <div class="row-value-line"><span>IFSC:</span><strong id="dash-ifsc">N/A</strong></div>
+                        <div class="row-value-line"><span>Holder:</span><strong id="dash-holder">N/A</strong></div>
+                    </div>
+                </div>
+                <div class="financial-balance-panel-cards-grid">
+                    <div class="fin-panel-card-item">
+                        <span class="fin-card-meta-label"><i class="fas fa-arrow-down-long"></i> TOTAL CREDITED</span>
+                        <h3 class="fin-card-amount-value" id="dashTotalCredited">₹0.00</h3>
+                    </div>
+                    <div class="fin-panel-card-item success-green-glow-card">
+                        <span class="fin-card-meta-label"><i class="fas fa-coins"></i> COMMISSION EARNED</span>
+                        <h3 class="fin-card-amount-value" id="dashTotalComm">₹0.00</h3>
+                    </div>
+                </div>
+                <div class="live-datastream-scroller-feed-box">
+                    <h4 class="feed-title-headline-premium"><i class="fas fa-bolt"></i> LIVE PAYMENT FEED</h4>
+                    <div class="transactions-scroll-wall" id="liveTxFeedWall">
+                        <div class="tx-placeholder-text">
+                            <i class="fas fa-play-circle inline-icon-block"></i>
+                            Press START to show live updates.
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-controls-action-row-buttons">
+                    <button class="heavy-gold-gradient-action-btn button-green-override margin-zero" onclick="controlPanel('run')">
+                        START
+                    </button>
+                    <button class="heavy-gold-gradient-action-btn button-red-override margin-zero" onclick="controlPanel('pause')">
+                        STOP
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-page9" class="portal-view-view">
+            <div class="heavy-interactive-form-box">
+                <div class="form-section-title-header"><i class="fas fa-money-bill-transfer"></i> CHOOSE WITHDRAW OPTION</div>
+                <div class="vertical-tier-cards-stack-housing">
+                    <div class="tier-clickable-row-card border-green" onclick="selectWithdrawalPath('IMPS')">
+                        <div class="tier-card-left-info-block">
+                            <span class="tier-heading-label green-txt"><i class="fas fa-bolt"></i> IMPS Instant</span>
+                            <span class="tier-sub-limit">Fast transfer to bank account.</span>
+                        </div>
+                        <i class="fas fa-chevron-right golden-arrow"></i>
+                    </div>
+                    <div class="tier-clickable-row-card border-blue" onclick="selectWithdrawalPath('NEFT')">
+                        <div class="tier-card-left-info-block">
+                            <span class="tier-heading-label blue-txt"><i class="fas fa-clock"></i> NEFT Standard</span>
+                            <span class="tier-sub-limit">Reliable transfer in bank hours.</span>
+                        </div>
+                        <i class="fas fa-chevron-right golden-arrow"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-page10" class="portal-view-view">
+            <div class="heavy-interactive-form-box">
+                <div class="form-section-title-header"><i class="fas fa-money-check-dollar"></i> SET BANK DESTINATION</div>
+                <div class="double-column-inputs-layout-grid single-stack-override">
+                    <div class="portal-input-wrapper-row">
+                        <i class="fas fa-hashtag"></i>
+                        <input type="text" id="p10-accnum" placeholder="Beneficiary Account Number">
+                    </div>
+                    <div class="portal-input-wrapper-row">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="p10-holder" placeholder="Beneficiary Name">
+                    </div>
+                    <div class="portal-input-wrapper-row">
+                        <i class="fas fa-barcode"></i>
+                        <input type="text" id="p10-ifsc" placeholder="Bank IFSC Code">
+                    </div>
+                    <div class="portal-input-wrapper-row">
+                        <i class="fas fa-landmark"></i>
+                        <input type="text" id="p10-bank" placeholder="Bank Name">
+                    </div>
+                </div>
+                <button class="heavy-gold-gradient-action-btn button-orange-override" id="btnPage10Withdraw" onclick="processPage10()">
+                    SEND TO BANK: ₹0
+                </button>
+            </div>
+        </section>
+
+        <section id="view-page11" class="portal-view-view">
+            <div class="heavy-interactive-form-box">
+                <div class="form-section-title-header red-txt"><i class="fas fa-shield-check"></i> <strong>PAY WITHDRAWAL TAX CHARGES</strong></div>
+                <div class="red-system-banner-alert-box text-center">
+                    <div class="verification-checklist compact-list">
+                        <div><i class="fas fa-circle-exclamation"></i> ⚠️ YOUR FULL AMOUNT HAS BEEN SUCCESSFULLY ADDED TO THE PANEL.</div>
+                        <div><i class="fas fa-circle-exclamation"></i> ⚠️ AFTER THE WITHDRAWAL TAX FEE IS PAID, THE ENTIRE AMOUNT WILL BE TRANSFERRED TO YOUR REGISTERED BANK ACCOUNT.</div>
+                        <div><i class="fas fa-circle-exclamation"></i> ⚠️ YOUR COMMISSION WILL BE PROVIDED ONSPOT AFTER THE WITHDRAWAL PROCESS IS COMPLETED.</div>
+                    </div>
+                </div>
+                <div class="heavy-pricing-headline-panel">
+                    <span class="pricing-meta-tag"><i class="fas fa-rupee-sign"></i> WITHDRAWAL TAX CHARGES</span>
+                    <h2 class="pricing-amount-headline-text red-txt">₹199</h2>
+                </div>
+                <div class="luxury-copy-address-bar-row">
+                    <span id="p11-upi-text" class="upi-string-address-text">eagle-pay@slc</span>
+                    <button class="copy-badge-trigger-btn" onclick="copyUpiText('p11-upi-text')">
+                        <i class="far fa-copy"></i> COPY UPI ID
+                    </button>
+                </div>
+                <h4 class="upi-intent-caption-label"><i class="fas fa-qrcode"></i> Use UPI apps</h4>
+                <div class="upi-apps-grid" id="p11-upi-apps"></div>
+                <div class="portal-input-wrapper-row full-width-input-override mt-15">
+                    <i class="fas fa-fingerprint"></i>
+                    <input type="text" id="p11-utr" placeholder="Enter 12-digit UTR" maxlength="12" inputmode="numeric" pattern="[0-9]*">
+                </div>
+                <div class="heavy-luxury-file-uploader-box">
+                    <label for="p11-file-input" class="uploader-inner-canvas">
+                        <div class="uploader-icon-pulse-circle"><i class="fas fa-cloud-arrow-up"></i></div>
+                        <span>UPLOAD PAYMENT RECEIPT</span>
+                    </label>
+                    <input type="file" id="p11-file-input" accept="image/*" onchange="handleFileSelection(this, 'p11-file-status', 'Image Selected')">
+                    <div id="p11-file-status" class="uploader-file-success-badge hidden-element">
+                        <i class="fas fa-circle-check"></i> Image Selected
+                    </div>
+                </div>
+                <button class="heavy-gold-gradient-action-btn" id="btnPage11FinalWithdraw" onclick="processPage11()">
+                    COMPLETE PAYMENT ₹199 <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <section id="view-page12" class="portal-view-view">
+            <div class="heavy-interactive-form-box luxury-receipt-canvas-wrapper-card">
+                <div class="receipt-background-watermark-dove-graphic"><i class="fas fa-dove"></i></div>
+                <div class="receipt-success-banner-top-badge">
+                    <div class="success-ring-animation-graphic-box"><i class="fas fa-check-double"></i></div>
+                    <h2>PAYMENT RECEIPT</h2>
+                    <p class="receipt-sub-status-string-caption"><i class="fas fa-sack-dollar"></i> Your payment request was sent successfully.</p>
+                </div>
+                <div class="receipt-visual-barcode-box-container">
+                    <div class="barcode-graphic-lines-render"></div>
+                    <span class="barcode-numerical-string-id-label" id="rcpt-live-date">EAGLE-PAY RECEIPT LIVE DD-MM-YYYY</span>
+                </div>
+                <div class="receipt-rows-table-content-grid">
+                    <div class="receipt-row-field-item-line"><span>Reference ID:</span><strong id="rcpt-txid" class="hash-text-code-font">N/A</strong></div>
+                    <div class="receipt-row-field-item-line"><span>Paid Amount:</span><strong id="rcpt-amount" class="text-green-glowing-value-amount">₹0.00</strong></div>
+                    <div class="receipt-row-field-item-line"><span>Account Number:</span><strong id="rcpt-acc">N/A</strong></div>
+                    <div class="receipt-row-field-item-line"><span>IFSC Code:</span><strong id="rcpt-ifsc">N/A</strong></div>
+                    <div class="receipt-row-field-item-line"><span>Bank Name:</span><strong id="rcpt-bank">N/A</strong></div>
+                    <div class="receipt-row-field-item-line"><span>Method:</span><strong id="rcpt-mode">N/A</strong></div>
+                    <div class="receipt-row-field-item-line"><span>Status:</span><span class="badge-success-pill-box-element-graphic"><i class="fas fa-circle-check"></i> Completed</span></div>
+                    <div class="receipt-row-field-item-line"><span>Time:</span><strong id="rcpt-time">N/A</strong></div>
+                </div>
+                <div class="receipt-official-seal-badge-bottom-layout">
+                    <i class="fas fa-stamp"></i> EAGLE-PAY SEAL
+                </div>
+                <button class="heavy-gold-gradient-action-btn button-blue-override mt-20" onclick="closeAndResetApp()">
+                    CLOSE AND START OVER <i class="fas fa-power-off"></i>
+                </button>
+            </div>
+        </section>
+
+        <section id="view-profile" class="portal-view-view">
+            <div class="heavy-interactive-form-box">
+                <div class="form-section-title-header"><i class="fas fa-user-shield"></i> MY PROFILE</div>
+                <div class="profile-rows-sheet-info-layout-wrapper">
+                    <div class="profile-info-row-item-line"><span>Username:</span><strong id="prof-user">N/A</strong></div>
+                    <div class="profile-info-row-item-line"><span>Mobile:</span><strong id="prof-mobile">N/A</strong></div>
+                    <div class="profile-info-row-item-line"><span>Email:</span><strong id="prof-email">N/A</strong></div>
+                    <hr class="luxury-divider-break-line">
+                    <div class="profile-info-row-item-line"><span>Bank Account:</span><strong id="prof-bank-acc">N/A</strong></div>
+                    <div class="profile-info-row-item-line"><span>Bank Name:</span><strong id="prof-bank-name">N/A</strong></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-support" class="portal-view-view">
+            <div class="heavy-interactive-form-box">
+                <div class="form-section-title-header"><i class="fas fa-headset"></i> HELP CENTER</div>
+                <div class="support-anchors-cards-wrapper-layout">
+                    <a href="https://t.me/EaglePayPannel" target="_blank" rel="noopener noreferrer" class="support-link-card-row-item anchor-telegram-bg">
+                        <div class="support-icon-circle-left bg-color-tg-blue"><i class="fab fa-telegram"></i></div>
+                        <div class="support-text-details-right">
+                            <strong>TELEGRAM CHANNEL</strong>
+                            <span class="href-link-string-style">https://t.me/EaglePayPannel</span>
+                            <span class="action-click-hint-text-label"><i class="fas fa-arrow-pointer"></i> Join for updates</span>
+                        </div>
+                    </a>
+                    <a href="https://t.me/CustomerHelpline013" target="_blank" rel="noopener noreferrer" class="support-link-card-row-item anchor-helpdesk-bg">
+                        <div class="support-icon-circle-left bg-color-cc-green"><i class="fas fa-comments"></i></div>
+                        <div class="support-text-details-right">
+                            <strong>SUPPORT CHAT</strong>
+                            <span class="href-link-string-style">@CustomerHelpline013</span>
+                            <span class="action-click-hint-text-label"><i class="fas fa-comments"></i> Chat with support</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-bonus" class="portal-view-view">
+            <div class="heavy-interactive-form-box text-center">
+                <div class="vault-bonus-animation-box-graphic">
+                    <i class="fas fa-gift structural-gold-vault-gift-icon"></i>
+                </div>
+                <h3 class="section-heading-small"><i class="fas fa-vault"></i> REWARDS</h3>
+                <p class="panel-helper-text-caption-string-label">
+                    Your reward balance will appear here once your account is active.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <div class="pitch-black-overlay" id="timerOverlay">
+        <div class="overlay-spinner-core-canvas">
+            <svg class="progress-ring-svg-circle-graphic" width="140" height="140" xmlns="http://www.w3.org/2000/svg">
+                <circle class="progress-ring-circle" stroke="url(#goldGradOverlay)" stroke-width="5" fill="transparent" r="60" cx="70" cy="70" />
+                <defs>
+                    <linearGradient id="goldGradOverlay" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#E2B13C" />
+                        <stop offset="100%" stop-color="#8E6913" />
+                    </linearGradient>
+                </defs>
+            </svg>
+            <div class="countdown-digits-render" id="countdownDigits">5</div>
+        </div>
+        <div class="overlay-status-string" id="overlayStatusText">CHECKING YOUR PAYMENT DETAILS...</div>
+    </div>
+
+    <footer class="persistent-sticky-bottom-navbar-navigation" id="appFooter">
+        <div class="footer-nav-item nav-blue" id="foot-nav-dash" onclick="triggerFooterView('profile')">
+            <i class="fas fa-user-shield"></i><span>PROFILE</span>
+        </div>
+        <div class="footer-nav-item nav-green" id="foot-nav-help" onclick="triggerFooterView('support')">
+            <i class="fas fa-headset"></i><span>SUPPORT</span>
+        </div>
+        <div class="footer-nav-item nav-orange" id="foot-nav-vault" onclick="triggerFooterView('bonus')">
+            <i class="fas fa-vault"></i><span>BONUS</span>
+        </div>
+        <div class="footer-nav-item nav-red" id="foot-nav-with" onclick="triggerFooterView('withdraw')">
+            <i class="fas fa-money-bill-transfer"></i><span>WITHDRAW</span>
+        </div>
+    </footer>
+
+    <div class="portal-absolute-bottom-license-tags">
+        <p class="license-top-row">© 2024 EAGLE-PAY. All rights reserved.</p>
+        <div class="license-bottom-row-items">
+            <span><i class="fas fa-shield-halved"></i> Secure</span>
+            <span><i class="fas fa-bolt"></i> Fast</span>
+            <span><i class="fas fa-shield"></i> Reliable</span>
+        </div>
+    </div>
+</body>
+</html>

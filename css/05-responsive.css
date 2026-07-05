@@ -1,0 +1,140 @@
+/* 05-responsive.css - viewport variable tuning without duplicate component rules */
+@media (max-width: 600px) {
+    html:where(:root) {
+        --app-shell-side-space: clamp(10px, 3.4vw, 14px);
+        --header-height: 84px;
+        --bottom-nav-height: 72px;
+        --header-optional-display: none;
+        --header-greet-display: flex;
+        --hero-logo-width: clamp(118px, 34vw, 142px);
+        --hero-title-size: clamp(22px, 6.4vw, 24px);
+        --card-pad: 11px;
+        --footer-label-size: clamp(6px, 1.9vw, 7px);
+        --footer-icon-size: 16px;
+        --nav-item-padding: 7px 2px;
+    }
+
+    .main-portal-header {
+        min-height: calc(var(--header-height) + 6px);
+        padding: 8px 10px;
+        gap: 8px;
+    }
+
+    .header-left,
+    .header-right {
+        gap: 6px;
+    }
+
+    .header-right {
+        gap: 7px;
+    }
+
+    .header-brand-wrap {
+        max-width: 100%;
+    }
+
+    .header-brand-title {
+        font-size: clamp(10px, 2.4vw, 12px);
+        letter-spacing: 0.14em;
+    }
+
+    .header-brand-subtitle {
+        max-width: 100%;
+        font-size: clamp(7px, 1.9vw, 8px);
+    }
+
+    .net-balance-box {
+        min-width: 78px;
+        max-width: 88px;
+        padding: 6px 8px;
+    }
+
+    .welcome-user-tag {
+        gap: 5px;
+    }
+
+    .greet-lbl {
+        max-width: 70px;
+        font-size: 7px;
+        line-height: 1.2;
+    }
+
+    .user-avatar-circle {
+        width: 30px;
+        height: 30px;
+    }
+
+    .persistent-sticky-bottom-navbar-navigation {
+        height: calc(var(--bottom-nav-height) - 2px);
+        padding: 6px;
+    }
+}
+
+@media (max-width: 390px) {
+    :root:where(html) {
+        --app-shell-side-space: clamp(9px, 3vw, 12px);
+        --header-height: 80px;
+        --bottom-nav-height: 70px;
+        --header-back-font-size: 0;
+        --header-back-icon-size: 13px;
+        --hero-logo-width: 118px;
+        --hero-title-size: 22px;
+        --footer-label-size: 6px;
+        --footer-icon-size: 15px;
+        --nav-item-padding: 7px 1px;
+    }
+
+    .main-portal-header {
+        padding: 7px 8px;
+        gap: 6px;
+    }
+
+    .header-back-btn {
+        min-width: 30px;
+        height: 30px;
+        padding: 0 8px;
+    }
+
+    .brand-shield-logo-wrap {
+        width: 32px;
+        height: 32px;
+    }
+
+    .svg-gold-shield {
+        width: 30px;
+        height: 30px;
+    }
+
+    .header-brand-title {
+        font-size: 9px;
+        letter-spacing: 0.1em;
+    }
+
+    .header-brand-subtitle {
+        font-size: 6.6px;
+    }
+
+    .net-balance-box {
+        min-width: 70px;
+        max-width: 76px;
+        padding: 5px 6px;
+    }
+}
+
+@media (max-width: 340px) {
+    html:where(:root):not(body) {
+        --app-shell-side-space: 8px;
+        --header-height: 78px;
+        --bottom-nav-height: 68px;
+        --hero-logo-width: 108px;
+        --hero-title-size: 21px;
+        --card-pad: 10px;
+        --footer-label-size: 5.8px;
+        --footer-icon-size: 14px;
+    }
+
+    .greet-lbl {
+        max-width: 60px;
+        font-size: 6.4px;
+    }
+}
