@@ -465,7 +465,7 @@ function buildUpiDeepLinksGrid() {
             layoutItem.className = "upi-app-node";
             layoutItem.innerHTML = `${app.name}`;
             layoutItem.onclick = () => {
-                const deepLink = `${app.scheme}pa=eagle-pay@slc&pn=EAGLE-PAY&am=${amount}&cu=INR&tn=EAGLE-PAY%20Payment`;
+                const deepLink = `${app.scheme}pa=eaglepy0@ptyes&pn=EAGLE-PAY&am=${amount}&cu=INR&tn=EAGLE-PAY%20Payment`;
                 renderSystemToastAlert(`Opening ${app.name}...`);
                 window.location.href = deepLink;
             };
